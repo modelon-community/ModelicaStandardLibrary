@@ -5,11 +5,11 @@ package Discrete
   extends Modelica.Icons.Package;
 
   block Sampler "Ideal sampling of continuous signals"
-    extends Interfaces.DiscreteSISO;
+    extends Interfaces.DiscreteSISO(y(start=0, fixed=true));
 
   equation
     when {sampleTrigger, initial()} then
-      y = u;
+      y = if time>=startTime then u else pre(y);
     end when;
     annotation (
       Icon(
@@ -44,7 +44,7 @@ via parameter <strong>samplePeriod</strong>.
 
   equation
     when {sampleTrigger, initial()} then
-      ySample = u;
+      ySample = if time>=startTime then u else pre(ySample);
     end when;
     /* Define y=ySample with an infinitesimal delay to break potential
        algebraic loops if both the continuous and the discrete part have
@@ -131,8 +131,11 @@ y = --- * u
 </pre></blockquote>
 <p>
 that is, the output signal y is the input signal u of the
-previous sample instant. Before the second sample instant,
+previous sample instant. Before the first sample instant,
 the output y is identical to parameter yStart.
+
+<strong>The block assumes that the input is sampled.</strong>
+If the input is continuous it will only sample and not create a delay.
 </p>
 
 </html>"), Icon(
@@ -407,7 +410,7 @@ the initial value defined via parameter <strong>y0</strong>.
         Line(points={{-35.0,0.0},{28.0,-48.0}},
           color={0,0,127}),
         Text(extent={{-86.0,24.0},{82.0,82.0}},
-          color={0,0,127},
+          textColor={0,0,127},
           textString="max"),
         Ellipse(lineColor={0,0,127},
           fillColor={255,255,255},

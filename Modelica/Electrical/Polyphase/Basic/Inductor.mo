@@ -2,6 +2,8 @@ within Modelica.Electrical.Polyphase.Basic;
 model Inductor "Ideal linear electrical inductors"
   extends Interfaces.TwoPlug;
   parameter SI.Inductance L[m](start=fill(1, m)) "Inductance";
+  SI.Current iL[m](start=zeros(m), fixed=fill(false,m))=i "Inductor currents"
+    annotation(Dialog(showStartAttribute=true));
   Modelica.Electrical.Analog.Basic.Inductor inductor[m](final L=L)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 equation
@@ -38,6 +40,9 @@ equation
           textString="m=%m")}), Documentation(info="<html>
 <p>
 Contains m inductors (Modelica.Electrical.Analog.Basic.Inductor)
+</p>
+<p>
+For demonstration and hints regarding initialization see <a href=\"modelica://Modelica.Electrical.Polyphase.Examples.PolyphaseInitialization\">Examples.PolyphaseInitialization</a>.
 </p>
 </html>"));
 end Inductor;
